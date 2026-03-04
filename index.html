@@ -8,14 +8,12 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0a0b0f;color:#e6edf3;min-width:320px}
 
-/* 页面容器：左右留白 + 顶部导航栏间距 */
 .page-wrap{
   max-width:1080px;
   margin:0 auto;
-  padding:72px 12px 40px;  /* 顶部72px留给导航栏 */
+  padding:72px 12px 40px;
 }
 
-/* 致谢标题区 */
 .credit-banner{
   text-align:center;
   margin-bottom:6px;
@@ -41,7 +39,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .lang-btn:hover:not(.active){color:#c9d1d9}
 
 .data-stamp{text-align:center;margin-bottom:14px;font-size:9.5px;color:#484f58}
-.data-stamp span{color:#7d8590}
 
 .top-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .rating{background:linear-gradient(135deg,#1a1f2e,#1f2937);border:1px solid #e2a84b50;border-radius:12px;padding:14px;text-align:center}
@@ -50,7 +47,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .rdesc{font-size:10px;color:#8b949e}
 .trig{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:14px}
 .tlbl{font-size:9px;color:#7d8590;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px}
-.tnum{font-size:26px;font-weight:800;color:#f85149}
+.tnum{font-size:26px;font-weight:800;color:#e3b341}
 .tnote{font-size:9.5px;color:#7d8590;margin-top:4px;line-height:1.4}
 .dots{display:flex;gap:5px;margin:5px 0}
 .dot{width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700}
@@ -78,7 +75,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 
 .pos{background:#161b22;border:1px solid #f8514930;border-radius:12px;padding:14px;margin-bottom:10px}
 .ptitle{font-size:9px;text-transform:uppercase;letter-spacing:1.5px;color:#8b949e;margin-bottom:5px}
-.paction{font-size:13px;font-weight:700;color:#f85149;margin-bottom:7px}
+.paction{font-size:13px;font-weight:700;color:#e3b341;margin-bottom:7px}
 .plist{list-style:none}
 .plist li{font-size:10.5px;color:#8b949e;padding:4px 0;border-bottom:1px solid #21262d;display:flex;gap:6px;line-height:1.4}
 .plist li:last-child{border-bottom:none}
@@ -95,7 +92,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 
 <div class="page-wrap">
 
-  <!-- 致谢标题 -->
   <p class="credit-banner" id="creditBanner">
     感谢 <a href="https://x.com/xingpt" target="_blank" rel="noopener">@xingpt</a>（蒋老师）的
     <a href="https://x.com/xingpt/status/2025219080421277813?s=20" target="_blank" rel="noopener">神贴</a>
@@ -120,9 +116,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
     </div>
     <div class="trig">
       <div class="tlbl" id="trigLbl"></div>
-      <div class="tnum">4 / 6</div>
+      <div class="tnum">3 / 6</div>
       <div class="dots">
-        <div class="dot dr">✓</div><div class="dot dr">✓</div>
+        <div class="dot da">~</div><div class="dot dr">✓</div>
         <div class="dot da">~</div><div class="dot da">~</div>
         <div class="dot dr">✓</div><div class="dot dr">✓</div>
       </div>
@@ -140,14 +136,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 
   <div class="disc" id="disc"></div>
 
-</div><!-- /page-wrap -->
+</div>
 
 <script>
 const DATA = {
-  updatedAt: '2026-02-26',
-  naaim:       { value: 82.87, median: 98.0  },
-  forwardPE:   { value: 21.86                },
-  cape:        { value: 37.0                 },
+  updatedAt: '2026-03-04',
+  naaim:       { value: 74.93, median: 98.0  },
+  forwardPE:   { value: 21.6                 },
+  cape:        { value: 39.8                 },
   hfLeverage:  { value: 285, range: '285–298%' },
   institutional: { zh: '2007年以来最高', en: 'Highest since Oct 2007' },
   retail: {
@@ -161,17 +157,17 @@ const T = {
     sub:        '6项核心指标 · SVG历史曲线 · 定期更新',
     stamp:      d => `数据更新于 ${d}`,
     ratingLbl:  '综合情绪评级',
-    ratingVal:  '🔥 贪婪',
-    ratingDesc: '警戒区间，未达极度贪婪',
+    ratingVal:  '⚠️ 警戒',
+    ratingDesc: 'NAAIM回落至80以下，但估值持续抬升',
     trigLbl:    '预警触发数',
-    trigNote:   '≥3项触发 → <b style="color:#f85149">减仓信号已触发</b><br>距6项全触发还差2项',
+    trigNote:   '≥3项触发 → <b style="color:#f85149">减仓信号已触发</b><br>距6项全触发还差3项',
     posTitle:   '⚡ 系统输出 · 仓位建议',
-    posAction:  '减仓信号触发（4完全 + 2部分预警）',
+    posAction:  '减仓信号维持（3完全触发 + 3部分预警）',
     posItems: [
-      '📉<span><b>整体仓位：</b>建议降至60–75%，预留现金应对回调</span>',
-      '✂️<span><b>高估值科技：</b>优先减持远期PE&gt;30x的拥挤仓位</span>',
+      '📉<span><b>整体仓位：</b>建议维持60–75%，NAAIM回落不代表风险解除</span>',
+      '✂️<span><b>高估值科技：</b>CAPE升至~39.8x，优先减持远期PE>30x的拥挤仓位</span>',
       '🔄<span><b>配置转移：</b>增持能源、工业、防御类；黄金适度保留</span>',
-      '🛡️<span><b>风险对冲：</b>高杠杆下去杠杆可能非线性，考虑保护性期权或短债</span>',
+      '🛡️<span><b>风险对冲：</b>机构配置仍处历史高位，去杠杆风险未消，考虑保护性期权或短债</span>',
       '⏳<span><b>关键窗口：</b>关税落地 / 美联储3月会议 / Q1 GDP初值</span>',
     ],
     disc:       '历史曲线早期数据为基于公开资料的合理推算，近期端点为实际数值。不构成任何投资建议。',
@@ -182,17 +178,17 @@ const T = {
     sub:        '6 Core Indicators · SVG Trend Charts · Periodically Updated',
     stamp:      d => `Data as of ${d}`,
     ratingLbl:  'Overall Sentiment',
-    ratingVal:  '🔥 Greed',
-    ratingDesc: 'Elevated — not yet Extreme Greed',
+    ratingVal:  '⚠️ Caution',
+    ratingDesc: 'NAAIM retreated below 80; valuations still elevated',
     trigLbl:    'Alerts Triggered',
-    trigNote:   '≥3 triggered → <b style="color:#f85149">Reduce Exposure Signal Active</b><br>2 more needed for full hedge signal',
+    trigNote:   '≥3 triggered → <b style="color:#f85149">Reduce Exposure Signal Active</b><br>3 more needed for full hedge signal',
     posTitle:   '⚡ System Output · Position Guidance',
-    posAction:  'Reduce Exposure Signal (4 full + 2 partial alerts)',
+    posAction:  'Reduce Exposure Signal (3 full + 3 partial alerts)',
     posItems: [
-      '📉<span><b>Overall Exposure:</b> Reduce equity allocation to 60–75%, hold cash for pullbacks</span>',
-      '✂️<span><b>High-Valuation Tech:</b> Trim crowded positions with forward P/E &gt;30x first</span>',
+      '📉<span><b>Overall Exposure:</b> Maintain 60–75% equity; NAAIM pullback ≠ risk cleared</span>',
+      '✂️<span><b>High-Valuation Tech:</b> CAPE at ~39.8x — trim crowded positions with forward P/E &gt;30x</span>',
       '🔄<span><b>Rotation:</b> Add energy, industrials, defensives; maintain moderate gold exposure</span>',
-      '🛡️<span><b>Hedging:</b> High leverage amplifies drawdowns — consider protective puts or short-duration bonds</span>',
+      '🛡️<span><b>Hedging:</b> Institutional allocation still at multi-decade highs — consider protective puts or short-duration bonds</span>',
       '⏳<span><b>Key Watch Points:</b> Tariff implementation / Fed March meeting / Q1 GDP flash</span>',
     ],
     disc:       'Historical chart data prior to the latest point is reasonable extrapolation from public sources; the rightmost data point reflects actual current values. Not investment advice.',
@@ -203,21 +199,21 @@ const T = {
 
 const CARDS = [
   {
-    id:'naaim', cls:'red',
+    id:'naaim', cls:'amber',
     name:{ zh:'① NAAIM 暴露指数', en:'① NAAIM Exposure Index' },
-    badge:{ zh:'🔴 预警触发', en:'🔴 Alert Triggered' },
-    bcls:'br', vcls:'vr',
+    badge:{ zh:'🟡 回落至阈值下', en:'🟡 Below Alert Threshold' },
+    bcls:'ba', vcls:'va',
     val:() => String(DATA.naaim.value),
     detail:() => ({
-      zh:`中位数${DATA.naaim.median} · 阈值>80 ${DATA.naaim.value>80?'✓':'✗'}\nQ4均值92.26`,
-      en:`Median ${DATA.naaim.median} · Threshold >80 ${DATA.naaim.value>80?'✓':'✗'}\nQ4 average 92.26`
+      zh:`中位数${DATA.naaim.median} · 阈值>80 ${DATA.naaim.value>80?'✓':'✗'}\nQ4均值92.26 → 本周回落`,
+      en:`Median ${DATA.naaim.median} · Threshold >80 ${DATA.naaim.value>80?'✓':'✗'}\nQ4 avg 92.26 → pulled back this week`
     }),
     ctitle:{ zh:'周度均值（近20周）', en:'Weekly Avg (Last 20 Weeks)' },
     labels:["Sep'25","Jan'26","Now"],
     data:() => [52,58,64,61,68,72,69,75,78,74,80,83,77,85,88,84,81,80.6,82.9,DATA.naaim.value],
-    color:'#f85149',
+    color:'#e3b341',
     refs:[{v:80,c:'#f8514980',l:'Alert 80'},{v:67,c:'#3fb95060',l:'Avg 67'}],
-    last:{ zh:'2026-02-19（周四）', en:'2026-02-19 (Thu)' },
+    last:{ zh:'2026-02-26（周四）', en:'2026-02-26 (Thu)' },
     next:{ zh:'每周四更新', en:'Updated every Thursday' },
   },
   {
@@ -260,15 +256,15 @@ const CARDS = [
     bcls:'ba', vcls:'va',
     val:() => DATA.forwardPE.value + 'x',
     detail:() => ({
-      zh:'10年第72.5%位\n17年第83.7%位',
-      en:'72.5th pct of 10Y range\n83.7th pct of 17Y range'
+      zh:'10年第72.5%位\n高于10年均值18.8x',
+      en:'Above 10Y avg of 18.8x\nAbove 5Y avg of 20.0x'
     }),
     ctitle:{ zh:'远期PE历史走势（近2年）', en:'Forward P/E Trend (2Y)' },
     labels:["Feb'24","Aug'24","Now"],
     data:() => [19.2,20.1,20.8,19.5,21.3,20.6,19.8,22.1,23.4,21.2,20.5,21.8,22.5,21.6,20.9,21.4,22.0,21.9,21.7,DATA.forwardPE.value],
     color:'#e3b341',
     refs:[{v:23,c:'#f8514960',l:"'21 Peak 23x"},{v:18.5,c:'#3fb95060',l:'Avg 18.5x'}],
-    last:{ zh:'2026-02-25（每日实时）', en:'2026-02-25 (real-time daily)' },
+    last:{ zh:'2026-03-04（每日实时）', en:'2026-03-04 (real-time daily)' },
     next:{ zh:'每个交易日收盘后', en:'Each trading day after close' },
   },
   {
@@ -296,15 +292,15 @@ const CARDS = [
     bcls:'br', vcls:'vr',
     val:() => '~' + DATA.cape.value + 'x',
     detail:() => ({
-      zh:'高估阈值>30 ✓\n历史均值约16\n仅2000年顶峰更高',
-      en:'Overvaluation threshold >30 ✓\nHistorical mean ~16\nOnly dot-com peak was higher'
+      zh:'高估阈值>30 ✓\n历史均值约16\n创2000年以来次高纪录',
+      en:'Overvaluation threshold >30 ✓\nHistorical mean ~16\nSecond-highest level since dot-com peak'
     }),
     ctitle:{ zh:'CAPE走势（近2年）', en:'CAPE Trend (2Y)' },
     labels:["Feb'24","Aug'24","Now"],
-    data:() => [32,31.5,33,34,35,33.5,34,36,37,35.5,34.5,36,37.5,36.5,35.5,36.5,37,37.5,37.2,DATA.cape.value],
+    data:() => [32,31.5,33,34,35,33.5,34,36,37,35.5,34.5,36,37.5,36.5,35.5,36.5,37,38,39,DATA.cape.value],
     color:'#f85149',
     refs:[{v:30,c:'#f8514980',l:'Overval. 30'},{v:16,c:'#3fb95060',l:'Mean 16'}],
-    last:{ zh:'2026-02月（月度更新）', en:'Feb 2026 (monthly)' },
+    last:{ zh:'2026-03月初（月度更新）', en:'Early Mar 2026 (monthly)' },
     next:{ zh:'约每月初', en:'~Start of each month' },
   }
 ];
@@ -355,7 +351,6 @@ function render() {
   document.getElementById('posList').innerHTML      = t('posItems').map(li=>`<li>${li}</li>`).join('');
   document.getElementById('disc').textContent       = t('disc');
 
-  // 英文时更新致谢 banner
   const banner = document.getElementById('creditBanner');
   if(lang === 'en'){
     banner.innerHTML = `Inspired by <a href="https://x.com/xingpt" target="_blank" rel="noopener">@xingpt</a>'s
