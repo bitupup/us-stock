@@ -3,111 +3,88 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>U.S. Market Sentiment Monitor</title>
+<title>美股情绪监控系统</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0a0b0f;color:#e6edf3;min-width:320px}
-
-.page-wrap{
-  max-width:1080px;
-  margin:0 auto;
-  padding:72px 12px 40px;
-}
-
-.credit-banner{
-  text-align:center;
-  margin-bottom:6px;
-  font-size:13px;
-  line-height:1.7;
-  color:#8b949e;
-}
-.credit-banner a{
-  color:#58a6ff;
-  text-decoration:none;
-  font-weight:600;
-  border-bottom:1px solid #58a6ff50;
-  transition:color .2s,border-color .2s;
-}
-.credit-banner a:hover{color:#a5c8ff;border-color:#a5c8ff80}
-
-.sub{text-align:center;font-size:10px;color:#7d8590;margin-bottom:14px}
-
-.top-ctrl{display:flex;justify-content:center;margin-bottom:14px}
-.lang-toggle{display:flex;background:#161b22;border:1px solid #30363d;border-radius:8px;overflow:hidden}
-.lang-btn{border:none;background:transparent;color:#7d8590;font-size:11px;font-weight:600;padding:5px 14px;cursor:pointer;transition:all .2s}
-.lang-btn.active{background:#21262d;color:#f0f6fc}
-.lang-btn:hover:not(.active){color:#c9d1d9}
-
-.data-stamp{text-align:center;margin-bottom:14px;font-size:9.5px;color:#484f58}
-
+body{font-family:'Lexend',sans-serif;background:#171719;color:#fff;min-width:320px}
+.page-wrap{max-width:1080px;margin:0 auto;padding:72px 12px 40px}
+.site-header{position:relative;text-align:center;margin-bottom:14px}
+.lang-toggle-wrap{position:absolute;top:0;right:0}
+.lang-toggle{display:flex;background:#202023;border:1px solid rgba(255,255,255,0.1);border-radius:8px;overflow:hidden}
+.lang-btn{border:none;background:transparent;color:rgba(255,255,255,0.35);font-family:'Lexend',sans-serif;font-size:12px;font-weight:500;padding:6px 16px;cursor:pointer;transition:all .2s}
+.lang-btn.active{background:rgba(255,255,255,0.08);color:#fff}
+.lang-btn:hover:not(.active){color:rgba(255,255,255,0.7)}
+.site-title{font-size:22px;font-weight:600;color:#fff;margin-bottom:8px}
+.credit-banner{font-size:16px;font-weight:400;color:rgba(255,255,255,0.85);line-height:1.7;margin-bottom:4px}
+.credit-banner a{color:#38A2FF;text-decoration:none;font-weight:400;border-bottom:1px solid rgba(56,162,255,0.35);transition:color .2s}
+.credit-banner a:hover{color:#6cc4ff}
+.sub{font-size:14px;font-weight:300;color:rgba(255,255,255,0.6);margin-bottom:10px}
+.data-stamp{text-align:center;margin-bottom:14px;font-size:14px;font-weight:300;color:rgba(255,255,255,0.6)}
 .top-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.rating{background:linear-gradient(135deg,#1a1f2e,#1f2937);border:1px solid #e2a84b50;border-radius:12px;padding:14px;text-align:center}
-.rlbl{font-size:9px;color:#7d8590;letter-spacing:1.5px;text-transform:uppercase}
-.rval{font-size:26px;font-weight:800;color:#e2a84b;margin:3px 0}
-.rdesc{font-size:10px;color:#8b949e}
-.trig{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:14px}
-.tlbl{font-size:9px;color:#7d8590;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px}
-.tnum{font-size:26px;font-weight:800;color:#e3b341}
-.tnote{font-size:9.5px;color:#7d8590;margin-top:4px;line-height:1.4}
-.dots{display:flex;gap:5px;margin:5px 0}
-.dot{width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700}
-.dr{background:#f8514920;border:1.5px solid #f85149;color:#f85149}
-.da{background:#e3b34120;border:1.5px solid #e3b341;color:#e3b341}
-
+.rating{background:#202023;border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:20px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.rlbl{font-size:12px;font-weight:300;color:rgba(255,255,255,0.6);letter-spacing:.5px;margin-bottom:6px}
+.rval{font-size:36px;font-weight:600;color:#FFD900;margin:4px 0;line-height:1.1}
+.rdesc{font-size:14px;font-weight:300;color:rgba(255,255,255,0.6);margin-top:14px}
+.trig{background:#202023;border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:20px;display:flex;flex-direction:column;justify-content:center}
+.tlbl{font-size:12px;font-weight:300;color:rgba(255,255,255,0.6);letter-spacing:.5px;margin-bottom:6px}
+.tnum{font-size:30px;font-weight:600;color:#FFD900;line-height:1.1;margin-bottom:8px}
+.tnote{font-size:14px;font-weight:300;color:rgba(255,255,255,0.6);margin-top:8px;line-height:1.6}
+.dots{display:flex;gap:7px;margin:8px 0;align-items:center}
+.dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.dot svg{display:block}
+.dr{background:rgba(248,81,73,0.12);border:1.5px solid #f85149}
+.da{background:rgba(255,217,0,0.12);border:1.5px solid #FFD900}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.card{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:12px;border-left:3px solid transparent}
+.card{background:#202023;border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:16px;border-left:3px solid transparent}
 .card.red{border-left-color:#f85149}
 .card.amber{border-left-color:#e3b341}
-.chead{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:5px;gap:4px}
-.cname{font-size:11px;font-weight:600;color:#f0f6fc;line-height:1.3}
-.badge{font-size:8px;font-weight:700;padding:1px 6px;border-radius:20px;white-space:nowrap;flex-shrink:0}
-.br{background:#f8514920;color:#f85149;border:1px solid #f8514950}
-.ba{background:#e3b34120;color:#e3b341;border:1px solid #e3b34150}
-.cval{font-size:16px;font-weight:700;margin-bottom:3px;line-height:1.2}
+.chead{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;gap:6px}
+.cname{font-size:16px;font-weight:600;color:#fff;line-height:1.3}
+.badge{font-size:11px;font-weight:500;padding:3px 10px 3px 7px;border-radius:20px;white-space:nowrap;flex-shrink:0;display:inline-flex;align-items:center;gap:5px}
+.badge svg{flex-shrink:0}
+.br{background:rgba(248,81,73,0.12);color:#f85149;border:1px solid rgba(248,81,73,0.35)}
+.ba{background:rgba(255,217,0,0.12);color:#FFD900;border:1px solid rgba(255,217,0,0.35)}
+.cval{font-size:20px;font-weight:600;margin-bottom:4px;line-height:1.2}
 .vr{color:#f85149}.va{color:#e3b341}
-.cdet{font-size:9.5px;color:#7d8590;line-height:1.5;margin-bottom:7px}
-.cbox{background:#0a0e16;border-radius:6px;padding:4px;margin-bottom:7px}
-.ctitle{font-size:4.5px;color:#484f58;text-align:right;margin-bottom:1px;padding-right:2px}
-.clabels{display:flex;justify-content:space-between;font-size:4.5px;color:#484f58;padding:1px 3px 0}
-.trow{border-top:1px solid #21262d;padding-top:5px;display:flex;flex-direction:column;gap:2px}
-.ti{font-size:9px;display:flex;gap:3px}
-.tl{color:#484f58}.tv{color:#8b949e}.tn{color:#58a6ff}
-
-.pos{background:#161b22;border:1px solid #f8514930;border-radius:12px;padding:14px;margin-bottom:10px}
-.ptitle{font-size:9px;text-transform:uppercase;letter-spacing:1.5px;color:#8b949e;margin-bottom:5px}
-.paction{font-size:13px;font-weight:700;color:#e3b341;margin-bottom:7px}
+.cdet{font-size:12px;font-weight:400;color:rgba(255,255,255,0.6);line-height:1.6;margin-bottom:8px}
+.cbox{background:#131315;border-radius:8px;padding:6px;margin-bottom:8px;border:1px solid rgba(255,255,255,0.05)}
+.ctitle{font-size:9px;color:rgba(255,255,255,0.22);text-align:right;margin-bottom:2px;padding-right:2px}
+.clabels{display:flex;justify-content:space-between;font-size:9px;color:rgba(255,255,255,0.22);padding:2px 3px 0}
+.trow{border-top:1px solid rgba(255,255,255,0.07);padding-top:8px;display:flex;flex-direction:column;gap:3px}
+.ti{font-size:12px;font-weight:400;display:flex;gap:4px}
+.tl{color:rgba(255,255,255,0.22)}.tv{color:rgba(255,255,255,0.5)}.tn{color:rgba(255,255,255,0.6);font-weight:400}
+.pos{background:#202023;border:1px solid rgba(248,81,73,0.2);border-radius:12px;padding:18px;margin-bottom:12px}
+.ptitle{font-size:12px;font-weight:300;letter-spacing:.5px;color:rgba(255,255,255,0.6);margin-bottom:8px}
+.paction{font-size:20px;font-weight:600;color:#FFD900;margin-bottom:12px}
 .plist{list-style:none}
-.plist li{font-size:10.5px;color:#8b949e;padding:4px 0;border-bottom:1px solid #21262d;display:flex;gap:6px;line-height:1.4}
+.plist li{font-size:14px;font-weight:300;color:rgba(255,255,255,0.6);padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;gap:8px;line-height:1.6}
 .plist li:last-child{border-bottom:none}
-.disc{font-size:9px;color:#484f58;text-align:center;line-height:1.6;border-top:1px solid #21262d;padding-top:8px}
-
+.plist b{color:rgba(255,255,255,0.85);font-weight:500}
+.disc{font-size:10px;font-weight:300;color:rgba(255,255,255,0.22);text-align:center;line-height:1.7;border-top:1px solid rgba(255,255,255,0.06);padding-top:10px}
 @media(max-width:520px){
-  .page-wrap{padding:64px 8px 32px}
-  .grid{grid-template-columns:1fr}
-  .top-row{grid-template-columns:1fr}
+  .page-wrap{padding:64px 10px 32px}
+  .grid,.top-row{grid-template-columns:1fr}
+  .credit-banner{font-size:13px}
+  .site-title{font-size:17px}
 }
 </style>
 </head>
 <body>
-
 <div class="page-wrap">
-
-  <p class="credit-banner" id="creditBanner">
-    感谢 <a href="https://x.com/xingpt" target="_blank" rel="noopener">@xingpt</a>（蒋老师）的
-    <a href="https://x.com/xingpt/status/2025219080421277813?s=20" target="_blank" rel="noopener">神贴</a>
-    启发，我们据此快速做出了美股情绪监控产品
-  </p>
-  <p class="sub" id="mainSub"></p>
-
-  <div class="top-ctrl">
-    <div class="lang-toggle">
-      <button class="lang-btn active" id="btnZh" onclick="setLang('zh')">中文</button>
-      <button class="lang-btn" id="btnEn" onclick="setLang('en')">EN</button>
+  <div class="site-header">
+    <div class="lang-toggle-wrap">
+      <div class="lang-toggle">
+        <button class="lang-btn" id="btnZh" onclick="setLang('zh')">中文</button>
+        <button class="lang-btn active" id="btnEn" onclick="setLang('en')">EN</button>
+      </div>
     </div>
+    <div class="site-title" id="siteTitle"></div>
+    <p class="credit-banner" id="creditBanner"></p>
+    <p class="sub" id="mainSub"></p>
   </div>
-
   <div class="data-stamp" id="dataStamp"></div>
-
   <div class="top-row">
     <div class="rating">
       <div class="rlbl" id="ratingLbl"></div>
@@ -117,79 +94,98 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
     <div class="trig">
       <div class="tlbl" id="trigLbl"></div>
       <div class="tnum">3 / 6</div>
-      <div class="dots">
-        <div class="dot da">~</div><div class="dot dr">✓</div>
-        <div class="dot da">~</div><div class="dot da">~</div>
-        <div class="dot dr">✓</div><div class="dot dr">✓</div>
-      </div>
+      <div class="dots" id="trigDots"></div>
       <div class="tnote" id="trigNote"></div>
     </div>
   </div>
-
   <div class="grid" id="grid"></div>
-
   <div class="pos">
     <div class="ptitle" id="posTitle"></div>
     <div class="paction" id="posAction"></div>
     <ul class="plist" id="posList"></ul>
   </div>
-
   <div class="disc" id="disc"></div>
-
 </div>
 
 <script>
+const BOLT_PATH = "M8.49797 5.80166L5.84981 10.0072H7.96779L7.43761 13.1614L10.0858 8.95584H7.96779L8.49797 5.80166Z";
+const BASE_PATH = "M2.74057 13.6704V8.89201C2.74057 6.03377 5.14323 3.71549 8.10935 3.71549C11.0755 3.71549 13.4781 6.03377 13.4781 8.89201V13.6704H15.3108C15.6914 13.6704 16 13.9681 16 14.3352C16 14.7024 15.6914 15 15.3108 15H0.689157C0.308555 15 0 14.7024 0 14.3352C0 13.9681 0.308555 13.6704 0.689157 13.6704H2.74057Z M12.5591 1.1819C12.8078 1.32147 12.8927 1.6295 12.7496 1.86917L11.7977 3.46524L10.8977 2.96306L11.8496 1.36698C11.9911 1.12732 12.3089 1.04535 12.556 1.1819H12.5591Z M8.10778 0C8.41947 0 8.67124 0.226068 8.67124 0.506717V2.31507H7.54471V0.505206C7.54451 0.226068 7.79629 0 8.10778 0Z M3.65958 1.1819C3.90666 1.04384 4.22442 1.12581 4.36753 1.36396C4.36753 1.36396 4.36753 1.36547 4.3691 1.36547L5.321 2.96155L4.42098 3.46373L3.46889 1.86766C3.32577 1.62799 3.41113 1.32147 3.65958 1.1819Z M0.40253 4.33609C0.544082 4.09623 0.862034 4.01294 1.11068 4.151C1.11068 4.151 1.11225 4.151 1.11225 4.15251L2.76133 5.07492L2.24211 5.94576L0.593028 5.02166C0.344383 4.8836 0.259217 4.57575 0.40253 4.33609Z M15.8164 4.33609C15.9595 4.57575 15.8745 4.88379 15.6259 5.02336L13.9768 5.94425L13.4576 5.0734L15.1066 4.151C15.3537 4.01294 15.6717 4.09491 15.8148 4.33307C15.8148 4.33458 15.8164 4.33458 15.8164 4.33609Z";
+
+function alarmSVG(color, lightning=false, size=14){
+  const boltPart = lightning ? `<path d="${BOLT_PATH}" fill="white"/>` : '';
+  return `<svg width="${size}" height="${size}" viewBox="0 0 16 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="${BASE_PATH}" fill="${color}"/>
+    ${boltPart}
+  </svg>`;
+}
+
+const DOT_STATES = ['a','r','a','a','r','r'];
+
+function renderDots(){
+  document.getElementById('trigDots').innerHTML = DOT_STATES.map(s => {
+    const isRed = s === 'r';
+    const cls   = isRed ? 'dr' : 'da';
+    const color = isRed ? '#f85149' : '#e3b341';
+    return `<div class="dot ${cls}">${alarmSVG(color, isRed, 13)}</div>`;
+  }).join('');
+}
+
+// ── 更新数据（2026-03-23）──
 const DATA = {
-  updatedAt: '2026-03-04',
-  naaim:       { value: 74.93, median: 98.0  },
-  forwardPE:   { value: 21.6                 },
-  cape:        { value: 39.8                 },
-  hfLeverage:  { value: 285, range: '285–298%' },
-  institutional: { zh: '2007年以来最高', en: 'Highest since Oct 2007' },
-  retail: {
-    zh: '定性描述"狂热"\n与消费信心极度背离',
-    en: 'Described as "euphoric"\nSharp divergence from consumer confidence'
+  updatedAt: '2026-03-23',
+  naaim:        { value: 60.24, median: 92.26 },   // 3月19日发布(3/18调查)，已接近历史均值60
+  forwardPE:    { value: 20.3 },                    // FactSet 最新 Earnings Insight，5年均值20.0x
+  cape:         { value: 38.2 },                    // Multpl.com 实时，3月21日
+  hfLeverage:   { value: 285, range: '285–298%' },  // 年末峰值；3月7-10日去杠杆冲击已发生
+  institutional:{ zh:'2007年以来最高', en:'Highest since Oct 2007' },
+  retail:{
+    zh:'定性描述"狂热"\n与消费信心极度背离',
+    en:'Described as "euphoric"\nSharp divergence from consumer confidence'
   }
 };
 
 const T = {
-  zh: {
+  zh:{
+    siteTitle:  '美股情绪监控系统',
+    credit:     () => `感谢 <a href="https://x.com/xingpt" target="_blank" rel="noopener">@xingpt</a>（蒋老师）的<a href="https://x.com/xingpt/status/2025219080421277813?s=20" target="_blank" rel="noopener">神贴</a>启发，我们据此快速做出了美股情绪AI监控产品`,
     sub:        '6项核心指标 · SVG历史曲线 · 定期更新',
-    stamp:      d => `数据更新于 ${d}`,
+    stamp:      d=>`数据更新于 ${d}`,
     ratingLbl:  '综合情绪评级',
     ratingVal:  '⚠️ 警戒',
-    ratingDesc: 'NAAIM回落至80以下，但估值持续抬升',
+    ratingDesc: 'NAAIM连续三周下滑至60，已触及长期均值；CAPE仍高达38.2x',
     trigLbl:    '预警触发数',
     trigNote:   '≥3项触发 → <b style="color:#f85149">减仓信号已触发</b><br>距6项全触发还差3项',
     posTitle:   '⚡ 系统输出 · 仓位建议',
     posAction:  '减仓信号维持（3完全触发 + 3部分预警）',
-    posItems: [
-      '📉<span><b>整体仓位：</b>建议维持60–75%，NAAIM回落不代表风险解除</span>',
-      '✂️<span><b>高估值科技：</b>CAPE升至~39.8x，优先减持远期PE>30x的拥挤仓位</span>',
+    posItems:[
+      '📉<span><b>整体仓位：</b>建议维持60–75%，NAAIM大幅回落但机构与杠杆风险未消</span>',
+      '✂️<span><b>高估值科技：</b>CAPE降至~37.7x，优先减持远期PE>30x的拥挤仓位</span>',
       '🔄<span><b>配置转移：</b>增持能源、工业、防御类；黄金适度保留</span>',
-      '🛡️<span><b>风险对冲：</b>机构配置仍处历史高位，去杠杆风险未消，考虑保护性期权或短债</span>',
-      '⏳<span><b>关键窗口：</b>关税落地 / 美联储3月会议 / Q1 GDP初值</span>',
+      '🛡️<span><b>风险对冲：</b>3月7-10日"multistrat"去杠杆已触发，但机构仍处历史高位，考虑保护性期权或短债</span>',
+      '⏳<span><b>关键窗口：</b>关税细则落地 / 美联储5月会议（3月已维持不变）/ Q1 GDP初值</span>',
     ],
     disc:       '历史曲线早期数据为基于公开资料的合理推算，近期端点为实际数值。不构成任何投资建议。',
     lastLabel:  '🕐 上次：',
     nextLabel:  '🔜 下次：',
   },
-  en: {
+  en:{
+    siteTitle:  'U.S. Market Sentiment Monitor',
+    credit:     () => `Inspired by <a href="https://x.com/xingpt" target="_blank" rel="noopener">@xingpt</a>'s <a href="https://x.com/xingpt/status/2025219080421277813?s=20" target="_blank" rel="noopener">viral thread</a> — We built an AI tracker to monitor the US market sentiment`,
     sub:        '6 Core Indicators · SVG Trend Charts · Periodically Updated',
-    stamp:      d => `Data as of ${d}`,
+    stamp:      d=>`Data as of ${d}`,
     ratingLbl:  'Overall Sentiment',
     ratingVal:  '⚠️ Caution',
-    ratingDesc: 'NAAIM retreated below 80; valuations still elevated',
+    ratingDesc: 'NAAIM fell to 60.24 (3-week low); approaching long-term avg — but CAPE still 38.2x',
     trigLbl:    'Alerts Triggered',
     trigNote:   '≥3 triggered → <b style="color:#f85149">Reduce Exposure Signal Active</b><br>3 more needed for full hedge signal',
     posTitle:   '⚡ System Output · Position Guidance',
     posAction:  'Reduce Exposure Signal (3 full + 3 partial alerts)',
-    posItems: [
-      '📉<span><b>Overall Exposure:</b> Maintain 60–75% equity; NAAIM pullback ≠ risk cleared</span>',
-      '✂️<span><b>High-Valuation Tech:</b> CAPE at ~39.8x — trim crowded positions with forward P/E &gt;30x</span>',
+    posItems:[
+      '📉<span><b>Overall Exposure:</b> Maintain 60–75% equity; NAAIM has now reached its long-term avg (60), but institutional & leverage risks remain elevated</span>',
+      '✂️<span><b>High-Valuation Tech:</b> CAPE still at 38.2x — trim crowded positions with forward P/E &gt;30x</span>',
       '🔄<span><b>Rotation:</b> Add energy, industrials, defensives; maintain moderate gold exposure</span>',
-      '🛡️<span><b>Hedging:</b> Institutional allocation still at multi-decade highs — consider protective puts or short-duration bonds</span>',
-      '⏳<span><b>Key Watch Points:</b> Tariff implementation / Fed March meeting / Q1 GDP flash</span>',
+      '🛡️<span><b>Hedging:</b> Mar 7–10 "multistrat-mageddon" deleveraging noted; institutional allocation still at 2007 highs — consider protective puts or short-duration bonds</span>',
+      '⏳<span><b>Key Watch Points:</b> Tariff details implementation / Fed May meeting (Mar held steady) / Q1 GDP flash</span>',
     ],
     disc:       'Historical chart data prior to the latest point is reasonable extrapolation from public sources; the rightmost data point reflects actual current values. Not investment advice.',
     lastLabel:  '🕐 Last: ',
@@ -197,116 +193,123 @@ const T = {
   }
 };
 
+function badgeHTML(bcls, text){
+  if(bcls === 'br'){
+    return `<span class="badge ${bcls}">${alarmSVG('#f85149', true, 11)}${text.replace(/🔴\s*/,'')}</span>`;
+  }
+  return `<span class="badge ${bcls}">${alarmSVG('#e3b341', false, 11)}${text.replace(/🟡\s*/,'')}</span>`;
+}
+
 const CARDS = [
   {
     id:'naaim', cls:'amber',
-    name:{ zh:'① NAAIM 暴露指数', en:'① NAAIM Exposure Index' },
-    badge:{ zh:'🟡 回落至阈值下', en:'🟡 Below Alert Threshold' },
+    name:{zh:'① NAAIM 暴露指数', en:'① NAAIM Exposure Index'},
+    badge:{zh:'🟡 连续三周下滑至历史均值', en:'🟡 3-Week Slide to Long-Term Avg'},
     bcls:'ba', vcls:'va',
-    val:() => String(DATA.naaim.value),
-    detail:() => ({
-      zh:`中位数${DATA.naaim.median} · 阈值>80 ${DATA.naaim.value>80?'✓':'✗'}\nQ4均值92.26 → 本周回落`,
-      en:`Median ${DATA.naaim.median} · Threshold >80 ${DATA.naaim.value>80?'✓':'✗'}\nQ4 avg 92.26 → pulled back this week`
+    val:()=>String(DATA.naaim.value),
+    detail:()=>({
+      zh:`长期均值60 · 阈值>80 ${DATA.naaim.value>80?'✓':'✗'}\n79.29(3/4)→66.99(3/12)→60.24(3/18)`,
+      en:`Long-term avg 60 · Threshold >80 ${DATA.naaim.value>80?'✓':'✗'}\n79.29(3/4)→66.99(3/12)→60.24(3/18)`
     }),
-    ctitle:{ zh:'周度均值（近20周）', en:'Weekly Avg (Last 20 Weeks)' },
+    ctitle:{zh:'周度均值（近20周）', en:'Weekly Avg (Last 20 Weeks)'},
     labels:["Sep'25","Jan'26","Now"],
-    data:() => [52,58,64,61,68,72,69,75,78,74,80,83,77,85,88,84,81,80.6,82.9,DATA.naaim.value],
+    data:()=>[52,58,64,61,68,72,69,75,78,74,80,83,77,85,88,84,81,80.6,66.99,DATA.naaim.value],
     color:'#e3b341',
-    refs:[{v:80,c:'#f8514980',l:'Alert 80'},{v:67,c:'#3fb95060',l:'Avg 67'}],
-    last:{ zh:'2026-02-26（周四）', en:'2026-02-26 (Thu)' },
-    next:{ zh:'每周四更新', en:'Updated every Thursday' },
+    refs:[{v:80,c:'#f8514980',l:'Alert 80'},{v:60,c:'#3fb95060',l:'Avg 60'}],
+    last:{zh:'2026-03-19（周四，3/18调查）', en:'2026-03-19 (Thu, 3/18 survey)'},
+    next:{zh:'每周四更新', en:'Updated every Thursday'},
   },
   {
     id:'inst', cls:'red',
-    name:{ zh:'② 机构股票配置（State Street）', en:'② Institutional Equity Allocation (State Street)' },
-    badge:{ zh:'🔴 预警触发', en:'🔴 Alert Triggered' },
+    name:{zh:'② 机构股票配置（State Street）', en:'② Institutional Equity Allocation (State Street)'},
+    badge:{zh:'🔴 预警触发', en:'🔴 Alert Triggered'},
     bcls:'br', vcls:'vr',
-    val:() => DATA.institutional,
-    detail:() => ({
-      zh:'2007年以来最高\n债券配置2008年来最低',
-      en:'Highest since Oct 2007\nBond allocation lowest since Aug 2008'
+    val:()=>DATA.institutional,
+    detail:()=>({
+      zh:'1月股票配置2007年以来最高\n2月风险偏好趋中性；债券配置2008年来最低',
+      en:'Jan equity allocation: highest since Oct 2007\nFeb risk appetite near neutral; bond allocation lowest since Aug 2008'
     }),
-    ctitle:{ zh:'机构配置指数（近12月）', en:'Institutional Allocation Index (12M)' },
+    ctitle:{zh:'机构配置指数（近12月）', en:'Institutional Allocation Index (12M)'},
     labels:["Mar'25","Sep'25","Jan'26"],
-    data:() => [74,75,76,75,77,78,79,80,82,85,88,92],
+    data:()=>[74,75,76,75,77,78,79,80,82,85,88,92],
     color:'#f85149',
     refs:[{v:92,c:'#f8514980',l:'Peak'}],
-    last:{ zh:'2026-02月中（1月数据）', en:'Mid Feb 2026 (Jan data)' },
-    next:{ zh:'约每月15日', en:'~15th of each month' },
+    last:{zh:'2026-03月中旬（2月数据）', en:'Mid Mar 2026 (Feb data)'},
+    next:{zh:'约每月15日', en:'~15th of each month'},
   },
   {
     id:'retail', cls:'amber',
-    name:{ zh:'③ 散户净买入（JPMorgan）', en:'③ Retail Net Buying (JPMorgan)' },
-    badge:{ zh:'🟡 倾向预警', en:'🟡 Leaning Alert' },
+    name:{zh:'③ 散户净买入（JPMorgan）', en:'③ Retail Net Buying (JPMorgan)'},
+    badge:{zh:'🟡 倾向预警', en:'🟡 Leaning Alert'},
     bcls:'ba', vcls:'va',
-    val:() => ({ zh:'百分位未公开', en:'Percentile Undisclosed' }),
-    detail:() => DATA.retail,
-    ctitle:{ zh:'散户买入相对强度（近20周）', en:'Retail Buying Relative Strength (20W)' },
+    val:()=>({zh:'百分位未公开', en:'Percentile Undisclosed'}),
+    detail:()=>DATA.retail,
+    ctitle:{zh:'散户买入相对强度（近20周）', en:'Retail Buying Relative Strength (20W)'},
     labels:["Sep'25","Jan'26","Now"],
-    data:() => [38,42,45,40,55,60,58,65,70,62,72,68,75,80,78,82,79,76,80,78],
+    data:()=>[38,42,45,40,55,60,58,65,70,62,72,68,75,80,78,82,79,76,80,78],
     color:'#e3b341',
     refs:[{v:85,c:'#e3b34180',l:'Alert 85%'}],
-    last:{ zh:'每日T+1更新', en:'Daily T+1 update' },
-    next:{ zh:'明日（日度）', en:'Tomorrow (daily)' },
+    last:{zh:'每日T+1更新', en:'Daily T+1 update'},
+    next:{zh:'明日（日度）', en:'Tomorrow (daily)'},
   },
   {
     id:'fpe', cls:'amber',
-    name:{ zh:'④ 标普500远期PE', en:'④ S&P 500 Forward P/E' },
-    badge:{ zh:'🟡 偏高未至峰值', en:'🟡 Elevated, Below Peak' },
+    name:{zh:'④ 标普500远期PE', en:'④ S&P 500 Forward P/E'},
+    badge:{zh:'🟡 偏高未至峰值', en:'🟡 Elevated, Below Peak'},
     bcls:'ba', vcls:'va',
-    val:() => DATA.forwardPE.value + 'x',
-    detail:() => ({
-      zh:'10年第72.5%位\n高于10年均值18.8x',
-      en:'Above 10Y avg of 18.8x\nAbove 5Y avg of 20.0x'
+    val:()=>DATA.forwardPE.value+'x',
+    detail:()=>({
+      zh:'高于10年均值18.9x\n高于5年均值20.0x\nQ4末22.0x → 现20.3x（S&P较高点-3.2%）',
+      en:'Above 10Y avg of 18.9x\nAbove 5Y avg of 20.0x\nQ4-end 22.0x → now 20.3x (S&P -3.2% since Q4)'
     }),
-    ctitle:{ zh:'远期PE历史走势（近2年）', en:'Forward P/E Trend (2Y)' },
+    ctitle:{zh:'远期PE历史走势（近2年）', en:'Forward P/E Trend (2Y)'},
     labels:["Feb'24","Aug'24","Now"],
-    data:() => [19.2,20.1,20.8,19.5,21.3,20.6,19.8,22.1,23.4,21.2,20.5,21.8,22.5,21.6,20.9,21.4,22.0,21.9,21.7,DATA.forwardPE.value],
+    data:()=>[19.2,20.1,20.8,19.5,21.3,20.6,19.8,22.1,23.4,21.2,20.5,21.8,22.5,21.6,20.9,21.4,22.0,21.2,20.9,DATA.forwardPE.value],
     color:'#e3b341',
     refs:[{v:23,c:'#f8514960',l:"'21 Peak 23x"},{v:18.5,c:'#3fb95060',l:'Avg 18.5x'}],
-    last:{ zh:'2026-03-04（每日实时）', en:'2026-03-04 (real-time daily)' },
-    next:{ zh:'每个交易日收盘后', en:'Each trading day after close' },
+    last:{zh:'2026-03-20（每日实时）', en:'2026-03-20 (real-time daily)'},
+    next:{zh:'每个交易日收盘后', en:'Each trading day after close'},
   },
   {
     id:'hfl', cls:'red',
-    name:{ zh:'⑤ 对冲基金杠杆（GS/JPM）', en:'⑤ Hedge Fund Gross Leverage (GS/JPM)' },
-    badge:{ zh:'🔴 预警触发', en:'🔴 Alert Triggered' },
+    name:{zh:'⑤ 对冲基金杠杆（GS/JPM）', en:'⑤ Hedge Fund Gross Leverage (GS/JPM)'},
+    badge:{zh:'🔴 预警触发', en:'🔴 Alert Triggered'},
     bcls:'br', vcls:'vr',
-    val:() => DATA.hfLeverage.range || DATA.hfLeverage.value + '%',
-    detail:() => ({
-      zh:'连续3年上升\n历史最高，仅1%时间被超越',
-      en:'3rd consecutive year of increases\nAll-time high; exceeded only 1% of the time in 15Y'
+    val:()=>DATA.hfLeverage.range||DATA.hfLeverage.value+'%',
+    detail:()=>({
+      zh:'连续3年上升至历史最高\n3月7-10日"multistrat-mageddon"引发去杠杆冲击\n仅1%时间被超越（近15年）',
+      en:'3rd consecutive year — all-time high by end-2025\nMar 7–10 "multistrat-mageddon" forced deleveraging\nExceeded only 1% of the time in 15Y'
     }),
-    ctitle:{ zh:'总杠杆率（近3年，%）', en:'Gross Leverage (3Y, %)' },
+    ctitle:{zh:'总杠杆率（近3年，%）', en:'Gross Leverage (3Y, %)'},
     labels:['2023','2024','2025'],
-    data:() => [220,228,235,240,245,252,258,262,255,265,270,274,275,280,285,292,DATA.hfLeverage.value],
+    data:()=>[220,228,235,240,245,252,258,262,255,265,270,274,275,280,285,292,DATA.hfLeverage.value],
     color:'#f85149',
     refs:[{v:285,c:'#f8514980',l:'Record 285%+'}],
-    last:{ zh:'2026年1月末', en:'End Jan 2026' },
-    next:{ zh:'约每月中旬（滞后2–4周）', en:'~Mid-month (2–4 wk lag)' },
+    last:{zh:'2026年1月末（GS数据）', en:'End Jan 2026 (GS data)'},
+    next:{zh:'约每月中旬（滞后2–4周）', en:'~Mid-month (2–4 wk lag)'},
   },
   {
     id:'cape', cls:'red',
-    name:{ zh:'⑥ Shiller CAPE 席勒市盈率', en:'⑥ Shiller CAPE Ratio' },
-    badge:{ zh:'🔴 高估区间', en:'🔴 Overvalued Zone' },
+    name:{zh:'⑥ Shiller CAPE 席勒市盈率', en:'⑥ Shiller CAPE Ratio'},
+    badge:{zh:'🔴 高估区间', en:'🔴 Overvalued Zone'},
     bcls:'br', vcls:'vr',
-    val:() => '~' + DATA.cape.value + 'x',
-    detail:() => ({
-      zh:'高估阈值>30 ✓\n历史均值约16\n创2000年以来次高纪录',
-      en:'Overvaluation threshold >30 ✓\nHistorical mean ~16\nSecond-highest level since dot-com peak'
+    val:()=>'~'+DATA.cape.value+'x',
+    detail:()=>({
+      zh:'高估阈值>30 ✓\n历史均值约16 · 20年高点39.6\n2025底峰值40.6，现回落至38.2',
+      en:'Overvaluation threshold >30 ✓\nHistorical mean ~16 · 20Y high 39.6\nPeaked at 40.6 (end-2025), now ~38.2'
     }),
-    ctitle:{ zh:'CAPE走势（近2年）', en:'CAPE Trend (2Y)' },
+    ctitle:{zh:'CAPE走势（近2年）', en:'CAPE Trend (2Y)'},
     labels:["Feb'24","Aug'24","Now"],
-    data:() => [32,31.5,33,34,35,33.5,34,36,37,35.5,34.5,36,37.5,36.5,35.5,36.5,37,38,39,DATA.cape.value],
+    data:()=>[32,31.5,33,34,35,33.5,34,36,37,35.5,34.5,36,37.5,36.5,35.5,36.5,38,40.6,38.93,DATA.cape.value],
     color:'#f85149',
     refs:[{v:30,c:'#f8514980',l:'Overval. 30'},{v:16,c:'#3fb95060',l:'Mean 16'}],
-    last:{ zh:'2026-03月初（月度更新）', en:'Early Mar 2026 (monthly)' },
-    next:{ zh:'约每月初', en:'~Start of each month' },
+    last:{zh:'2026-03-21（Multpl实时）', en:'2026-03-21 (Multpl real-time)'},
+    next:{zh:'约每月初', en:'~Start of each month'},
   }
 ];
 
 function makeSVG(data, color, refs) {
-  const W=200,H=50,pad={t:8,b:4,l:6,r:6};
+  const W=200,H=56,pad={t:10,b:5,l:6,r:6};
   const cw=W-pad.l-pad.r, ch=H-pad.t-pad.b;
   const mn=Math.min(...data)*0.97, mx=Math.max(...data)*1.03;
   const sx=i=>pad.l+(i/(data.length-1))*cw;
@@ -315,30 +318,32 @@ function makeSVG(data, color, refs) {
   let rl='';
   (refs||[]).forEach(r=>{
     const y=sy(r.v);
-    rl+=`<line x1="${pad.l}" y1="${y}" x2="${pad.l+cw}" y2="${y}" stroke="${r.c}" stroke-width="0.2" stroke-dasharray="2,2"/>`;
-    if(r.l) rl+=`<text x="${pad.l+2}" y="${y-0.8}" font-size="3" fill="${r.c}" font-family="system-ui">${r.l}</text>`;
+    rl+=`<line x1="${pad.l}" y1="${y}" x2="${pad.l+cw}" y2="${y}" stroke="${r.c}" stroke-width="0.25" stroke-dasharray="2,2"/>`;
+    if(r.l) rl+=`<text x="${pad.l+2}" y="${y-1}" font-size="3.2" fill="${r.c}" font-family="Lexend,system-ui">${r.l}</text>`;
   });
   const pts=data.map((v,i)=>`${sx(i)},${sy(v)}`).join(' ');
   const fp=`${sx(0)},${H-pad.b} ${pts} ${sx(data.length-1)},${H-pad.b}`;
   const lx=sx(data.length-1), ly=sy(data[data.length-1]);
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block">
     <defs><linearGradient id="${uid}" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="${color}" stop-opacity="0.2"/>
+      <stop offset="0%" stop-color="${color}" stop-opacity="0.25"/>
       <stop offset="100%" stop-color="${color}" stop-opacity="0"/>
     </linearGradient></defs>
     ${rl}
     <polygon points="${fp}" fill="url(#${uid})"/>
-    <polyline points="${pts}" fill="none" stroke="${color}" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
-    <circle cx="${lx}" cy="${ly}" r="0.65" fill="${color}"/>
-    <circle cx="${lx}" cy="${ly}" r="1.5" fill="${color}" opacity="0.2"/>
+    <polyline points="${pts}" fill="none" stroke="${color}" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${lx}" cy="${ly}" r="1.5" fill="${color}"/>
+    <circle cx="${lx}" cy="${ly}" r="3" fill="${color}" opacity="0.2"/>
   </svg>`;
 }
 
-let lang = 'zh';
-const tx = obj => (obj && (obj.zh||obj.en)) ? (obj[lang]||obj.zh) : obj;
+let lang = 'en';
+const tx = obj => (obj&&(obj.zh||obj.en)) ? (obj[lang]||obj.zh) : obj;
 const t  = key => T[lang][key];
 
-function render() {
+function render(){
+  document.getElementById('siteTitle').textContent = t('siteTitle');
+  document.getElementById('creditBanner').innerHTML = t('credit')();
   document.getElementById('mainSub').textContent    = t('sub');
   document.getElementById('dataStamp').textContent  = t('stamp')(DATA.updatedAt);
   document.getElementById('ratingLbl').textContent  = t('ratingLbl');
@@ -350,36 +355,23 @@ function render() {
   document.getElementById('posAction').textContent  = t('posAction');
   document.getElementById('posList').innerHTML      = t('posItems').map(li=>`<li>${li}</li>`).join('');
   document.getElementById('disc').textContent       = t('disc');
-
-  const banner = document.getElementById('creditBanner');
-  if(lang === 'en'){
-    banner.innerHTML = `Inspired by <a href="https://x.com/xingpt" target="_blank" rel="noopener">@xingpt</a>'s
-      <a href="https://x.com/xingpt/status/2025219080421277813?s=20" target="_blank" rel="noopener">viral thread</a>
-      — we built this U.S. market sentiment tracker based on it`;
-  } else {
-    banner.innerHTML = `感谢 <a href="https://x.com/xingpt" target="_blank" rel="noopener">@xingpt</a>（蒋老师）的
-      <a href="https://x.com/xingpt/status/2025219080421277813?s=20" target="_blank" rel="noopener">神贴</a>
-      启发，我们据此快速做出了美股情绪监控产品`;
-  }
-
+  renderDots();
   const grid = document.getElementById('grid');
   grid.innerHTML = '';
   CARDS.forEach(c => {
-    const data = c.data();
-    const val  = tx(c.val());
-    const det  = tx(c.detail());
-    const div  = document.createElement('div');
+    const val = tx(c.val()), det = tx(c.detail());
+    const div = document.createElement('div');
     div.className = `card ${c.cls}`;
     div.innerHTML = `
       <div class="chead">
         <div class="cname">${tx(c.name)}</div>
-        <span class="badge ${c.bcls}">${tx(c.badge)}</span>
+        ${badgeHTML(c.bcls, tx(c.badge))}
       </div>
       <div class="cval ${c.vcls}">${val}</div>
       <div class="cdet">${det.replace(/\n/g,'<br>')}</div>
       <div class="cbox">
         <div class="ctitle">${tx(c.ctitle)}</div>
-        ${makeSVG(data, c.color, c.refs)}
+        ${makeSVG(c.data(),c.color,c.refs)}
         <div class="clabels">${c.labels.map(l=>`<span>${l}</span>`).join('')}</div>
       </div>
       <div class="trow">
@@ -390,7 +382,7 @@ function render() {
   });
 }
 
-function setLang(l) {
+function setLang(l){
   lang = l;
   document.getElementById('btnZh').classList.toggle('active', l==='zh');
   document.getElementById('btnEn').classList.toggle('active', l==='en');
